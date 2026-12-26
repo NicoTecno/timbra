@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timbra · estudio vocal en tiempo real</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Timbra</div>
+
+    <div class="sources">
+      <button id="btnMic" class="btn primary">🎙 Micrófono</button>
+      <button id="btnDemo" class="btn">♪ Voz de prueba</button>
+      <label class="btn" for="file">📁 Audio<input id="file" type="file" accept="audio/*" hidden></label>
+      <button id="btnStop" class="btn" disabled>■ Parar</button>
+    </div>
+
+    <div class="io">
+      <label>Entrada<select id="inputDevice"><option value="">Predeterminada</option></select></label>
+      <label>Salida<select id="outputDevice"><option value="">Predeterminada</option></select></label>
+      <div class="meter" title="Nivel de entrada"><b id="meterIn"></b></div>
+      <div class="meter" title="Nivel de salida"><b id="meterOut"></b></div>
+    </div>
+
+    <div class="actions">
+      <button id="btnBypass" class="btn" aria-pressed="false" title="Escuchar la voz sin procesar (tecla B)">A/B</button>
+      <button id="btnRecord" class="btn record" disabled>● Grabar</button>
+    </div>
+  </header>
+
+  <p id="status" class="status" role="status">Elige una fuente para empezar. Con micrófono, usa auriculares para evitar acoples.</p>
+
+  <main>
+    <aside class="presets">
+      <h2>Presets</h2>
+      <input id="presetSearch" type="search" placeholder="Buscar…" aria-label="Buscar preset">
+      <div id="presetList"></div>
+      <button id="btnSave" class="btn wide">＋ Guardar el mío</button>
+    </aside>
+
+    <section class="stage">
+      <div class="hero">
+        <canvas id="ribbon" aria-label="Recorrido del tono: tu voz y la nota corregida"></canvas>
+        <div class="readout">
+          <strong id="note">··</strong>
+          <span id="cents">en silencio</span>
+        </div>
+        <div class="legend"><span class="raw">tu voz</span><span class="fixed">afinada</span><span id="latency"></span></div>
+      </div>
+      <div id="modules" class="modules"></div>
+    </section>
+
+    <aside class="assistant">
+      <h2>Ayudante</h2>
+      <div id="orb" class="orb" aria-hidden="true"><i></i></div>
+      <p class="hint">Quiero sonar como…</p>
+      <div id="artists" class="assist-actions"></div>
+      <div id="chat" class="chat" aria-live="polite"></div>
+      <form id="chatForm">
+        <input id="prompt" autocomplete="off" placeholder="«quiero sonar como…»" aria-label="Pide un cambio">
+        <button class="btn primary" aria-label="Enviar">➤</button>
+      </form>
+      <div class="assist-actions">
+        <button id="btnTalk" class="btn" title="Dictado del navegador: envía el audio al servicio de voz de tu navegador">🗣 Dictar</button>
+        <button id="btnAnalyse" class="btn">✨ Ajustar a mi voz</button>
+      </div>
+      <h3>Cambios</h3>
+      <ol id="history"></ol>
+    </aside>
+  </main>
+
+  <dialog id="takeDialog">
+    <form method="dialog">
+      <h2>Toma grabada</h2>
+      <label>Con efectos<audio id="takeWet" controls></audio></label>
+      <label>Voz original<audio id="takeDry" controls></audio></label>
+      <div class="row">
+        <a id="dlWet" class="btn primary" download="timbra-mezcla.wav">⬇ Mezcla WAV</a>
+        <a id="dlDry" class="btn" download="timbra-voz-original.wav">⬇ Original WAV</a>
+        <button class="btn">Cerrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

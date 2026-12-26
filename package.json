@@ -1,0 +1,11 @@
+{
+  "name": "timbra",
+  "version": "1.0.0",
+  "description": "Estudio vocal en tiempo real: afinación, mezcla y efectos en el navegador",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}
